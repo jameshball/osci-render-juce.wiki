@@ -7,9 +7,28 @@
   - Any steps where it says to create a project with Projucer, just ignore and open the already-created `osci-render.jucer` file
   - Make sure you setup the optional plug-in debugging
 
-# Getting to grips with JUCE and the code base
+# What is an audio plug-in / DAW?
+
+- Digital Audio Workstation (DAW) is just audio software that can host a plug-in https://en.wikipedia.org/wiki/Digital_audio_workstation
+- This video is surprisingly good for explaining audio plug-ins https://www.youtube.com/watch?v=awxotny66w8
+
+# Getting to grips with JUCE
 
 - These tutorials are AMAZING for learning JUCE https://juce.com/learn/tutorials/
+- JUCE has classes for (almost) everything you could need, just search "juce blah" and you will very likely find the class reference or a forum post
+- To create new files in the project, first create a file outside of the IDE (e.g. just copy an existing .cpp and .h file) and then add them to the same place within Projucer
+  - Look at this tutorial for more details! https://docs.juce.com/master/tutorial_manage_projucer_project.html
+  - If you want to add non-code files, e.g. images, binary files etc. then just do the same as above, but put them in the `Resources` folder
+    - To access them in code, the raw data is accessible via `BinaryData::filename_ext`, e.g. [here](https://github.com/jameshball/osci-render-juce/blob/069633a086bf5ac07b94c50b58ef227a9780ef85/Source/MainComponent.cpp#L66)
+  - Whenever you make a change, make sure to save the projucer project and it should update the IDE solution file
+
+# Getting to grips with the code base
+
+- The two most important classes are `OscirenderAudioProcessor` which is in [PluginProcessor.cpp/h](https://github.com/jameshball/osci-render-juce/blob/master/Source/PluginProcessor.cpp) and `OscirenderAudioProcessorEditor` in [PluginEditor.cpp/h](https://github.com/jameshball/osci-render-juce/blob/master/Source/PluginEditor.cpp)
+  - These are the main classes for everything audio-related and GUI-related respectively
+- The AudioProcessor can function completely independently of the AudioProcessorEditor (GUI)
+  - The DAW interacts with the AudioProcessor directly using parameters which you register at the start of the program using addParameter, e.g. [here](https://github.com/jameshball/osci-render-juce/blob/069633a086bf5ac07b94c50b58ef227a9780ef85/Source/PluginProcessor.cpp#L125)
+    - I've defined several custom parameters that are basically just wrappers around several atomic data types, e.g. in [here](https://github.com/jameshball/osci-render-juce/blob/master/Source/audio/EffectParameter.h) and [here](https://github.com/jameshball/osci-render-juce/blob/master/Source/audio/BooleanParameter.h) (there are JUCE versions of this already but they are non-atomic)
 
 # Multi-threading
 
