@@ -29,6 +29,9 @@
 - The AudioProcessor can function completely independently of the AudioProcessorEditor (GUI)
   - The DAW interacts with the AudioProcessor directly using parameters which you register at the start of the program using addParameter, e.g. [here](https://github.com/jameshball/osci-render-juce/blob/069633a086bf5ac07b94c50b58ef227a9780ef85/Source/PluginProcessor.cpp#L125)
     - I've defined several custom parameters that are basically just wrappers around several atomic data types, e.g. in [here](https://github.com/jameshball/osci-render-juce/blob/master/Source/audio/EffectParameter.h) and [here](https://github.com/jameshball/osci-render-juce/blob/master/Source/audio/BooleanParameter.h) (there are JUCE versions of this already but they are non-atomic)
+- Everything related to the colours/design of osci-render is controlled [here](https://github.com/jameshball/osci-render-juce/blob/069633a086bf5ac07b94c50b58ef227a9780ef85/Source/LookAndFeel.cpp)
+  - Look at [LookAndFeel_V4](https://docs.juce.com/master/classLookAndFeel__V4.html) for a reference for the functions that can be overwritten to change the style of components
+- All the code has been written for osci-render explicitly, except stuff in `Source/chinese_postman`, `Source/ixwebsocket`, and all the C files in `Source/lua`
 
 # Multi-threading
 
